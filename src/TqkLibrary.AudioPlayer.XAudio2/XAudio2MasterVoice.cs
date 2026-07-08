@@ -45,12 +45,16 @@ namespace TqkLibrary.AudioPlayer.XAudio2
         {
             if (_pointer != IntPtr.Zero)
             {
-                // XAudio2 requires source voices to be destroyed before the mastering voice
+                // XAudio2 requires source voices to be destroyed before the mastering voice.
                 lock (_sourceVoices)
                 {
-                    foreach (var sv in _sourceVoices)
-                        sv.Dispose();
+                    // Iterate a snapshot and clear first: each sv.Dispose() calls UntrackSourceVoice,
+                    // which removes it from _sourceVoices. Mutating the list mid-foreach throws
+                    // "Collection was modified"; clearing up front makes that Remove a harmless no-op.
+                    var snapshot = _sourceVoices.ToArray();
                     _sourceVoices.Clear();
+                    foreach (var sv in snapshot)
+                        sv.Dispose();
                 }
                 NativeWrapper.XAudio2MasterVoice_Free(ref _pointer);
             }
