@@ -16,15 +16,19 @@ namespace TqkLibrary.AudioPlayer.XAudio2
 #if NETFRAMEWORK
         static NativeWrapper()
         {
+            // Use this assembly's location (GetEntryAssembly() can be null under some hosts) and never
+            // throw here: an exception in a static ctor becomes a permanent TypeInitializationException.
+            // If SetDllDirectory fails, the default DLL search order still applies.
+            string? baseDir = Path.GetDirectoryName(typeof(NativeWrapper).Assembly.Location);
+            if (string.IsNullOrEmpty(baseDir))
+                return;
             string path = Path.Combine(
-                Path.GetDirectoryName(Assembly.GetEntryAssembly()!.Location)!,
+                baseDir,
                 "runtimes",
                 Environment.Is64BitProcess ? "win-x64" : "win-x86",
                 "native"
                 );
-            bool r = SetDllDirectory(path);
-            if (!r)
-                throw new InvalidOperationException("Can't set Kernel32.SetDllDirectory");
+            SetDllDirectory(path);
         }
 
         [DllImport("Kernel32.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Winapi)]
