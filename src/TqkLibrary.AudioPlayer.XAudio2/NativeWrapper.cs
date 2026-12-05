@@ -91,7 +91,7 @@ namespace TqkLibrary.AudioPlayer.XAudio2
         internal static extern bool XAudio2SourceVoice_SetChannelVolumes(IntPtr pSourceVoice, UInt32 channels, [MarshalAs(UnmanagedType.LPArray)] float[] volumes);
 
         [DllImport("TqkLibrary.AudioPlayer.XAudio2.Native.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl, SetLastError = true)]
-        internal static extern void XAudio2SourceVoice_GetChannelVolumes(IntPtr pSourceVoice, UInt32 channels, IntPtr pVolumes);
+        internal static extern void XAudio2SourceVoice_GetChannelVolumes(IntPtr pSourceVoice, UInt32 channels, [Out, MarshalAs(UnmanagedType.LPArray)] float[] volumes);
 
         [DllImport("TqkLibrary.AudioPlayer.XAudio2.Native.dll", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.Cdecl, SetLastError = true)]
         internal static extern void XAudio2SourceVoice_GetVoiceDetails(IntPtr pSourceVoice, ref XAUDIO2_VOICE_DETAILS voiceDetails);

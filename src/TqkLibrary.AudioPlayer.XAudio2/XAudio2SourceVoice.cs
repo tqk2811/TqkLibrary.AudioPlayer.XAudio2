@@ -67,9 +67,7 @@ namespace TqkLibrary.AudioPlayer.XAudio2
         {
             float[] volumes = new float[GetVoiceDetails().InputChannels];
             for (int i = 0; i < volumes.Length; i++) volumes[i] = float.NaN;
-            GCHandle handle = GCHandle.Alloc(volumes, GCHandleType.Pinned);
-            NativeWrapper.XAudio2SourceVoice_GetChannelVolumes(_pointer, (UInt32)volumes.Length, handle.AddrOfPinnedObject());
-            handle.Free();
+            NativeWrapper.XAudio2SourceVoice_GetChannelVolumes(_pointer, (UInt32)volumes.Length, volumes);
             return volumes;
         }
 
