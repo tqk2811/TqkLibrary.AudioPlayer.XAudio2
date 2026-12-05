@@ -16,7 +16,7 @@ namespace TqkLibrary.AudioPlayer.XAudio2
         {
             _pointer = NativeWrapper.XAudio2Engine_Alloc();
             if (_pointer == IntPtr.Zero)
-                throw new ApplicationException($"Create and load {nameof(XAudio2Engine)} failed (last error : {NativeWrapper.GetLastError()})");
+                throw new ApplicationException($"Create and load {nameof(XAudio2Engine)} failed (last error : 0x{System.Runtime.InteropServices.Marshal.GetLastWin32Error():X8})");
         }
         ~XAudio2Engine()
         {

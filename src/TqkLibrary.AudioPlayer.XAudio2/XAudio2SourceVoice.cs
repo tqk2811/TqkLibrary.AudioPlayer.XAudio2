@@ -27,7 +27,7 @@ namespace TqkLibrary.AudioPlayer.XAudio2
             _masterVoice = masterVoice ?? throw new ArgumentNullException(nameof(masterVoice));
             _pointer = NativeWrapper.XAudio2SourceVoice_Alloc(masterVoice.Pointer, channels, sampleRate, bitsPerSample, wFormatTag);
             if (_pointer == IntPtr.Zero)
-                throw new ApplicationException($"Create and load {nameof(XAudio2SourceVoice)} failed (last error : {NativeWrapper.GetLastError()})");
+                throw new ApplicationException($"Create and load {nameof(XAudio2SourceVoice)} failed (last error : 0x{System.Runtime.InteropServices.Marshal.GetLastWin32Error():X8})");
         }
         ~XAudio2SourceVoice()
         {

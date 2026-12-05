@@ -1,12 +1,5 @@
 # Backlog
 
-### [Vừa] Lấy mã lỗi bằng P/Invoke trực tiếp `Kernel32.GetLastError`
-
-- **Vấn đề**: native ghi HRESULT bằng `SetLastError(hr)`, C# đọc bằng P/Invoke thẳng `GetLastError` thay vì `SetLastError = true` + `Marshal.GetLastWin32Error()`; runtime có thể ghi đè last-error giữa hai lần gọi.
-- **Vị trí**: `src/TqkLibrary.AudioPlayer.XAudio2/NativeWrapper.cs:35-36`, dùng ở `XAudio2Engine.cs:19`, `XAudio2MasterVoice.cs:33`, `XAudio2SourceVoice.cs:30`
-- **Vì sao**: HRESULT báo trong exception không đáng tin.
-- **Ngày ghi**: 2026-11-30
-
 ### [Vừa] Static ctor `SetDllDirectory` chỉ có ở build DEBUG
 
 - **Vấn đề**: khối nạp `runtimes\win-*\native` cho .NET Framework nằm trong `#if DEBUG`, dùng `Assembly.GetEntryAssembly()!` (null với một số host) và ném trong static ctor.

@@ -30,7 +30,7 @@ namespace TqkLibrary.AudioPlayer.XAudio2
             this._engine = engine ?? throw new ArgumentNullException(nameof(engine));
             _pointer = NativeWrapper.XAudio2MasterVoice_Alloc(engine.Pointer, deviceId, nb_channels, sample_rate);
             if (_pointer == IntPtr.Zero)
-                throw new ApplicationException($"Create and load {nameof(XAudio2MasterVoice)} failed (last error : {NativeWrapper.GetLastError()})");
+                throw new ApplicationException($"Create and load {nameof(XAudio2MasterVoice)} failed (last error : 0x{System.Runtime.InteropServices.Marshal.GetLastWin32Error():X8})");
         }
         ~XAudio2MasterVoice()
         {
