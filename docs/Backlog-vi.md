@@ -1,12 +1,5 @@
 # Backlog
 
-### [Vừa] `OnVoiceError` free buffer context, nguy cơ double free với `OnBufferEnd`
-
-- **Vấn đề**: cả `OnVoiceError` và `OnBufferEnd` đều `free(pBufferContext)`; buffer đang xử lý khi voice lỗi vẫn kết thúc bằng `OnBufferEnd` nên cùng con trỏ có thể bị free hai lần.
-- **Vị trí**: `src/TqkLibrary.AudioPlayer.XAudio2.Native/XAudio2VoiceCallback.cpp` (hàm `OnBufferEnd`, `OnVoiceError`)
-- **Vì sao**: hỏng heap khi thiết bị audio lỗi (rút tai nghe…). Chỉ nên free ở `OnBufferEnd`.
-- **Ngày ghi**: 2026-11-30
-
 ### [Vừa] Lấy mã lỗi bằng P/Invoke trực tiếp `Kernel32.GetLastError`
 
 - **Vấn đề**: native ghi HRESULT bằng `SetLastError(hr)`, C# đọc bằng P/Invoke thẳng `GetLastError` thay vì `SetLastError = true` + `Marshal.GetLastWin32Error()`; runtime có thể ghi đè last-error giữa hai lần gọi.

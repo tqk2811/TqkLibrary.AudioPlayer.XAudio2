@@ -28,6 +28,6 @@ void XAudio2VoiceCallback::OnLoopEnd(void* pBufferContext) {
 
 }
 void XAudio2VoiceCallback::OnVoiceError(void* pBufferContext, HRESULT Error) {
-	if (pBufferContext)
-		free(pBufferContext);
+	// Do not free pBufferContext here: the buffer still ends with OnBufferEnd,
+	// which is the single owner of the malloc'd context (avoids double free).
 }
